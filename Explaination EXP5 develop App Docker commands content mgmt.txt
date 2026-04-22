@@ -1,0 +1,143 @@
+1. What this experiment demonstrates
+
+This experiment shows how to:
+
+Build a web app using Flask
+Containerize it using Docker
+Run and manage containers
+Handle data persistence using volumes
+
+👉 Core idea:
+
+“Application runs inside a container and Docker manages its lifecycle and data.”
+
+🔹 2. Application Overview
+A simple Content Management System (CMS)
+User can:
+Add title and description
+View stored content
+
+👉 Built using Flask (Python backend + HTML UI)
+
+🔹 3. Project Components (Explain Files)
+app.py
+Main Flask application
+Stores content in a list
+Handles GET & POST requests
+requirements.txt
+
+Contains dependencies:
+
+Flask
+Dockerfile
+Instructions to build Docker image:
+Use Python base image
+Install dependencies
+Copy project files
+Run application
+🔹 4. Step-by-Step Explanation (Important Flow)
+✅ Step 1: Build Docker Image
+docker build -t cms-app .
+
+👉 Explain:
+
+Reads Dockerfile
+Creates image (blueprint of app)
+✅ Step 2: Check Images
+docker images
+
+👉 Shows created image cms-app
+
+✅ Step 3: Run Container
+docker run -d -p 8092:5000 --name cms-container cms-app
+
+👉 Explain:
+
+Runs container in background (-d)
+Port mapping:
+5000 → inside container
+8092 → local system
+✅ Step 4: Access Application
+
+Open:
+
+http://localhost:8092
+
+👉 You see:
+
+CMS form
+Can add content
+✅ Step 5: Test Application
+Enter title & description
+Data displayed below
+✅ Step 6: Check Running Containers
+docker ps
+✅ Step 7: Container Lifecycle Management
+
+👉 Stop container:
+
+docker stop cms-container
+
+👉 Start again:
+
+docker start cms-container
+
+👉 Remove container:
+
+docker rm cms-container
+
+👉 Remove image:
+
+docker rmi cms-app
+✅ Step 8: Execute Commands Inside Container
+docker exec -it cms-container /bin/bash
+
+👉 Explain:
+
+Opens terminal inside container
+Used for debugging and inspection
+🔹 5. MOST IMPORTANT: Volume Mapping (Data Persistence)
+❗ Problem:
+By default, container data is temporary
+When container stops → data is lost
+✅ Solution: Volume Mapping
+docker run -d -p 5000:5000 -v %cd%:/app cms-app
+
+👉 Explain clearly:
+
+%cd% → current system folder
+/app → container folder
+
+👉 Meaning:
+
+“Link local folder with container folder”
+
+✅ Result:
+Data stored outside container
+Even if container stops → data remains
+✅ Verification:
+Add content
+Stop container
+Restart container
+
+✔️ Data still exists
+
+🔹 6. How It Works (Concept Flow)
+User → Browser → Flask App (Container) → Docker → Response
+
+With volume:
+
+Container ↔ Local Storage (Persistent Data)
+🔹 7. Key Concepts for Viva
+Docker Image → Blueprint of app
+Container → Running instance
+Port Mapping → Connect container to system
+Volume → Persistent storage
+Dockerfile → Instructions to build image
+docker exec → Access container terminal
+🔹 8. Expected Output Explanation
+Docker image built successfully
+Container runs and app accessible
+Docker commands manage lifecycle
+Volume mapping ensures persistent data
+CMS app works correctly

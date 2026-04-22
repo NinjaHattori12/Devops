@@ -1,0 +1,127 @@
+Experiment 1: Flask + Docker (Explanation)
+🔹 1. Aim (Start with this)
+
+The aim of this experiment is to build a simple web application using Flask and deploy it inside a Docker container for easy execution and portability.
+
+🔹 2. What is Flask?
+
+Flask is a lightweight Python web framework used to create web applications.
+
+👉 In this project:
+
+Flask handles user requests
+Displays a registration form
+Processes input (name & email)
+🔹 3. What is Docker?
+
+Docker is a containerization platform that packages an application along with all its dependencies.
+
+👉 Key idea:
+
+“It works the same on every system without installation issues.”
+
+🔹 4. Project Structure Explanation
+event-registration/
+ ├── app.py              → Main Flask application
+ ├── requirements.txt   → List of dependencies
+ ├── Dockerfile         → Instructions to build container
+ └── templates/
+      └── index.html    → Frontend (form UI)
+
+👉 Explain each file:
+
+app.py
+Contains Flask logic
+Routes (/) handle GET & POST requests
+Displays form and processes input
+requirements.txt
+
+Contains libraries like:
+
+Flask
+Used by Docker to install dependencies
+Dockerfile
+Step-by-step instructions to create Docker image
+Example:
+Use Python base image
+Copy project files
+Install dependencies
+Run Flask app
+templates/index.html
+HTML form for user input
+Sends data to Flask backend
+🔹 5. Step-by-Step Working (IMPORTANT FOR EXAM)
+✅ Step 1: Setup
+Installed Python and Docker
+
+Verified using:
+
+python --version
+docker --version
+✅ Step 2: Create Project
+Created folder structure
+Added Flask code and HTML form
+✅ Step 3: Build Docker Image
+docker build -t event-registration-app .
+
+👉 Explain:
+
+Docker reads the Dockerfile
+Creates an image (like a blueprint of the app)
+✅ Step 4: Run Container
+docker run -p 8085:5000 event-registration-app
+
+👉 Explain:
+
+Runs the app inside a container
+Maps:
+Port 5000 (inside container)
+To 8085 (your system)
+✅ Step 5: Access Application
+
+Open browser:
+
+http://localhost:8085
+
+👉 You see:
+
+Registration form
+✅ Step 6: Testing
+Enter name & email
+Click Register
+
+👉 Output:
+
+Registration Successful!
+✅ Step 7: Verify Container
+docker ps
+
+👉 Shows:
+
+Running container details
+🔹 6. How It Works (Concept Flow)
+User → Browser → Flask App → Process Data → Response → Display Output
+
+Docker ensures this runs inside isolated environment
+
+🔹 7. Advantages (Exam Question ALERT 🚨)
+No dependency issues
+Portable (runs anywhere)
+Easy deployment
+Isolated environment
+Scalable
+🔹 8. Possible Viva Questions
+
+👉 What is Flask?
+👉 What is Docker?
+👉 Difference between image and container?
+👉 Why use Docker?
+👉 What is port mapping?
+👉 What is Dockerfile?
+👉 What is requirements.txt?
+
+🔹 9. Short 30-Second Explanation (if examiner asks quickly)
+
+“I created a Flask web application for event registration and containerized it using Docker. I defined dependencies in requirements.txt and used a Dockerfile to build an image. Then I ran the container using port mapping and accessed the app in the browser. Docker ensures the application runs consistently across systems.”
+
+If you want, I can also:

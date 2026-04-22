@@ -1,0 +1,105 @@
+1. What this experiment demonstrates
+
+This experiment shows how to:
+
+Create a simple web application
+Automate testing using Selenium WebDriver
+Validate output without manual interaction
+
+👉 Core idea:
+
+“Instead of manually testing, Selenium controls the browser and verifies results automatically.”
+
+🔹 2. Application Overview
+Simple Addition Calculator
+Takes two numbers as input
+Displays sum on button click
+
+👉 Used for testing automation
+
+🔹 3. Overall Flow (Say This Clearly)
+Test Script → Selenium → Browser (Chrome) → Web App → Output → Validation
+🔹 4. Step-by-Step Explanation
+✅ Step 1–3: Create and Test Web App
+Created index.html
+Implemented JavaScript function for addition
+Tested manually in browser
+
+✔️ Ensures app works before automation
+
+✅ Step 4–5: Setup Testing Environment
+Initialized Node.js project:
+npm init -y
+Installed Selenium:
+npm install selenium-webdriver
+
+👉 Selenium library allows JavaScript to control browser
+
+✅ Step 6: Write Test Script
+
+👉 Key parts of script:
+
+Driver Initialization
+new Builder().forBrowser('chrome').build();
+
+👉 Launches Chrome browser
+
+Open Web Page
+driver.get('file://.../index.html');
+Find Elements & Enter Input
+findElement(By.id('num1')).sendKeys('5');
+findElement(By.id('num2')).sendKeys('3');
+
+👉 Selenium interacts with HTML elements
+
+Click Button
+findElement(By.tagName('button')).click();
+Get Output
+getText()
+Validation
+if (result.includes('8'))
+
+👉 Checks if output is correct
+
+⚠️ Small correction (important for viva):
+
+Your code has a typo:
+
+cconst { Builder, By } = require('selenium-webdriver');
+
+✔️ Correct:
+
+const { Builder, By } = require('selenium-webdriver');
+✅ Step 7: Run Test
+node test.js
+✅ Step 8: Observe Execution
+
+👉 Automatically:
+
+Browser opens
+Inputs entered
+Button clicked
+Result verified
+
+✔️ Output:
+
+Test Passed
+🔹 5. How It Works (Concept Explanation)
+JavaScript Test → Selenium API → ChromeDriver → Browser → Web App
+
+👉 ChromeDriver acts as bridge between code and browser
+
+🔹 6. Key Concepts for Viva
+Selenium WebDriver → Automates browser
+Test Script → Defines test steps
+Locator (By.id, By.tagName) → Finds elements
+sendKeys() → Enters input
+click() → Performs action
+getText() → Reads output
+Assertion → Validates result
+🔹 7. Expected Observations Explanation
+Browser opens automatically
+Inputs filled programmatically
+Button click executed
+Output validated
+Test result displayed (Pass/Fail)

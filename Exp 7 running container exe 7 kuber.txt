@@ -1,0 +1,98 @@
+1. What this experiment demonstrates
+
+This experiment shows how Kubernetes automates:
+
+Deployment of applications
+Scaling based on load
+Self-healing of failed components
+Rolling updates without downtime
+
+👉 Core idea:
+
+“Kubernetes automatically manages applications without manual intervention.”
+
+🔹 2. Overall Flow (Say This Clearly)
+Docker Image → Kubernetes Deployment → Pods → Service → Autoscaling → Updates → Self-Healing
+🔹 3. Step-by-Step Explanation
+✅ Step 1–7: App + Docker + Docker Hub
+Created Flask app (v1 version)
+Built Docker image
+Pushed image to Docker Hub
+
+👉 Same base as previous experiment:
+
+“Docker provides the container, Kubernetes manages it.”
+
+✅ Step 8–11: Deployment Creation
+kubectl apply -f deployment.yaml
+kubectl get pods
+
+👉 Explain:
+
+Deployment creates 2 pods (replicas)
+Ensures app runs continuously
+✅ Step 12–14: Service Creation
+kubectl apply -f service.yaml
+
+👉 Access:
+
+http://localhost:30008
+
+✔️ Output:
+
+Kubernetes Automation Demo v1
+🔹 4. AUTOMATION FEATURES (MOST IMPORTANT PART)
+🔸 ✅ 1. Auto Scaling (HPA – Horizontal Pod Autoscaler)
+kubectl autoscale deployment auto-deployment --cpu-percent=50 --min=2 --max=5
+
+👉 Explain clearly:
+
+Automatically adjusts number of pods
+Based on CPU usage
+
+✔️ If load increases → pods increase
+✔️ If load decreases → pods reduce
+
+🔸 ✅ 2. Rolling Updates (Zero Downtime Deployment)
+
+👉 Updated app from:
+
+v1 → v2
+kubectl set image deployment/auto-deployment auto-container=yourusername/k8s-auto-app:v2
+
+👉 Explain:
+
+Kubernetes updates pods gradually
+Old pods replaced one by one
+
+✔️ No downtime
+✔️ Users not affected
+
+🔸 ✅ 3. Self-Healing (Automatic Recovery)
+kubectl delete pod <pod-name>
+
+👉 Explain:
+
+Kubernetes detects missing pod
+Automatically creates new one
+
+✔️ Ensures desired state always maintained
+
+🔹 5. How It Works (Concept Flow)
+User → Service → Pods → Containers → Application
+                ↓
+        Kubernetes Controller
+        (Scaling, Healing, Updates)
+🔹 6. Key Concepts for Viva
+Deployment → Manages pods
+Replica → Number of pod instances
+Service → Exposes app
+HPA → Automatic scaling
+Rolling Update → Update without downtime
+Self-Healing → Auto-recreate failed pods
+🔹 7. Expected Observations Explanation
+Multiple pods created successfully
+Application accessible via service
+Autoscaling configured and visible
+Rolling updates executed smoothly
+Deleted pods recreated automatically

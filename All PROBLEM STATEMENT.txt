@@ -1,0 +1,13 @@
+
+ALL PROBLEM STATEMENT
+
+
+Write code for a simple user registration form for an event using Flask and Docker in DevOps
+Explore Git and GitHub commands, Practice Source code management on GitHub. Experiment with source code written in experiment no. 1
+Jenkins installation and setup explore the environment for Continuous Integration and Continuous Deployment (CI/CD) in software development
+Develop an application to demonstrate continuous integration and development using Jenkins.
+Develop an application to demonstrate Docker commands for content management
+Develop an application to demonstrate Integration of Kubernetes and Docker
+Develop an application to automate the process of running containerized application develop in exercise 7 using Kubernetes
+Write a simple program in JavaScript and perform testing using Selenium
+Develop test cases for the above containerized application using Selenium

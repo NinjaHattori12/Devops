@@ -1,0 +1,132 @@
+1. What this experiment is about
+
+This experiment shows how to:
+
+Track project changes using Git
+Upload code to GitHub
+Authenticate securely using a Personal Access Token (PAT) instead of a password
+
+👉 Key idea:
+
+“Git manages versions locally, and GitHub stores code remotely.”
+
+🔹 2. Why Personal Access Token is used
+
+Earlier, GitHub allowed passwords. Now it requires a token for security.
+
+👉 Explain clearly:
+
+Token acts like a secure password
+Provides limited access (only selected permissions like repo)
+Prevents exposing your real password
+🔹 3. Step-by-Step Explanation (Core Flow)
+✅ Step 1: Generate Token
+Created token from GitHub settings
+Selected permissions like repo
+This token is used during login
+✅ Step 2: Initialize Git Repository
+git init
+
+👉 Converts normal folder into a Git repository
+👉 Git now starts tracking changes
+
+✅ Step 3: Check Status
+git status
+
+👉 Shows:
+
+Untracked files
+Modified files
+✅ Step 4: Add Files
+git add .
+
+👉 Moves files to staging area
+
+✅ Step 5: Commit Changes
+git commit -m "Initial commit"
+
+👉 Saves snapshot of project
+👉 Each commit = version of code
+
+✅ Step 6: Configure Git (if needed)
+git config --global user.name "Your Name"
+git config --global user.email "your_email@example.com"
+
+👉 Identifies who made changes
+
+✅ Step 7: Create Repository on GitHub
+Created remote repository on GitHub website
+✅ Step 8: Link Local to Remote
+git remote add origin https://github.com/username/repo.git
+
+👉 Connects local repo with GitHub repo
+
+✅ Step 9: Set Branch
+git branch -M main
+
+👉 Sets default branch name
+
+✅ Step 10: Push Code
+git push -u origin main
+
+👉 Uploads code to GitHub
+
+🔐 أثناء login:
+
+Username → GitHub username
+Password → Personal Access Token
+✅ Step 11: Save Credentials
+git config --global credential.helper store
+
+👉 Avoids entering token again
+
+✅ Step 12: Modify & Update Code
+git add .
+git commit -m "Added phone field"
+git push
+
+👉 Shows continuous version tracking
+
+✅ Step 13: Branching
+git checkout -b feature-update
+
+👉 Creates new branch
+
+👉 Why?
+
+Work on features without affecting main code
+✅ Step 14: Merge Branch
+git checkout main
+git merge feature-update
+
+👉 Combines changes into main branch
+
+✅ Step 15: View History
+git log
+
+👉 Shows all commits
+
+✅ Step 16: Clone Repository
+git clone https://github.com/username/repo.git
+
+👉 Downloads project to another system
+
+🔹 4. How It Works (Concept Flow)
+Working Directory → Staging Area → Local Repository → GitHub (Remote)
+🔹 5. Important Concepts (Say These in Viva)
+Repository → Project folder tracked by Git
+Commit → Saved version of code
+Branch → Parallel development line
+Merge → Combine branches
+Clone → Copy repo from GitHub
+Push → Upload code
+Pull → Download latest changes
+🔹 6. Expected Output Explanation
+Files are tracked locally using Git
+Code successfully uploaded to GitHub
+Token used instead of password
+Branch created and merged
+Changes visible on GitHub
+🔹 7. 30-Second Explanation (Very Important)
+
+“I initialized a Git repository, added and committed project files, then connected it to GitHub. I used a Personal Access Token for secure authentication while pushing code. I also demonstrated version control by modifying files, creating branches, merging them, and tracking history.”

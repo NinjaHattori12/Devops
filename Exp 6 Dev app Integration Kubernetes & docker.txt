@@ -1,0 +1,115 @@
+1. What this experiment demonstrates
+
+This experiment shows how to:
+
+Containerize an application using Docker
+Deploy and manage it using Kubernetes
+Scale the application dynamically
+
+👉 Core idea:
+
+“Docker creates containers, Kubernetes manages and scales them.”
+
+🔹 2. Overall Flow (Say This Clearly)
+Application → Docker Image → Docker Hub → Kubernetes Deployment → Pods → Service → User
+🔹 3. Step-by-Step Explanation (Important)
+✅ Step 1–4: Create Application + Docker Setup
+Created Flask app (app.py)
+Added dependencies in requirements.txt
+Wrote Dockerfile to define environment
+
+👉 Dockerfile:
+
+Uses Python base image
+Installs Flask
+Runs app
+✅ Step 5–6: Build Docker Image
+docker build -t flask-k8s-app .
+docker images
+
+👉 Creates image (blueprint of app)
+
+✅ Step 7–9: Push Image to Docker Hub
+docker login
+docker tag flask-k8s-app yourusername/flask-k8s-app
+docker push yourusername/flask-k8s-app
+
+👉 Explain:
+
+Docker Hub = cloud storage for images
+Kubernetes pulls image from here
+✅ Step 10: Start Kubernetes
+kubectl get nodes
+
+👉 Ensures cluster is running
+
+✅ Step 11–12: Create Deployment
+
+👉 deployment.yaml defines how app runs:
+
+replicas: 2 → run 2 instances
+container image → pulled from Docker Hub
+kubectl apply -f deployment.yaml
+✅ Step 13: Check Pods
+kubectl get pods
+
+👉 Explain:
+
+Pod = smallest unit in Kubernetes
+Each pod runs one container
+
+✔️ 2 pods running
+
+✅ Step 14–15: Create Service
+
+👉 service.yaml exposes app
+
+NodePort → makes app accessible externally
+Maps:
+Port 80 → external
+Port 5000 → container
+kubectl apply -f service.yaml
+✅ Step 16: Access Application
+
+Open:
+
+http://localhost:30007
+
+✔️ Output:
+
+Hello from Kubernetes!
+✅ Step 17: Scaling Application
+kubectl scale deployment flask-deployment --replicas=4
+
+👉 Explain:
+
+Increases number of pods
+Handles more users
+✅ Step 18: Verify Scaling
+kubectl get pods
+
+✔️ Now 4 pods running
+
+✅ Step 19: Cleanup
+kubectl delete -f deployment.yaml
+kubectl delete -f service.yaml
+
+👉 Removes resources
+
+🔹 4. Key Concepts (Very Important for Viva)
+Docker Image → packaged application
+Container → running instance
+Pod → smallest unit in Kubernetes
+Deployment → manages pods and replicas
+Service → exposes application
+Scaling → increase/decrease pods
+NodePort → external access
+🔹 5. How It Works (Concept Flow)
+User → Service → Pod → Container → Application
+🔹 6. Expected Observations Explanation
+Docker image built and pushed
+Kubernetes deployment created
+Multiple pods running
+Service exposes application
+Scaling increases pod count
+App accessible via browser

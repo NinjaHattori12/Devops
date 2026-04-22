@@ -1,0 +1,106 @@
+1. What this experiment demonstrates
+
+This experiment shows how to:
+
+Run a web app inside Docker
+Automate testing using Selenium WebDriver
+Validate application behavior automatically
+
+👉 Core idea:
+
+“Selenium tests an application that is running inside a Docker container.”
+
+🔹 2. Application Overview
+Simple CMS (Content Management System)
+User can:
+Enter text
+Click Add
+See items listed
+🔹 3. Overall Flow (Say This Clearly)
+Flask App → Docker Container → Browser → Selenium Script → Test Execution → Result
+🔹 4. Step-by-Step Explanation
+✅ Step 1–4: Create Flask App + Docker Setup
+Created CMS app using Flask
+Defined dependencies in requirements.txt
+Wrote Dockerfile to containerize app
+✅ Step 5–6: Build and Run Container
+docker build -t cms-test-app .
+docker run -d -p 9081:5000 --name cms-container cms-test-app
+
+👉 Explain:
+
+Image created
+Container runs app
+Port mapping:
+5000 → container
+9081 → system
+✅ Step 7: Verify Application
+
+Open:
+
+http://localhost:9081
+
+✔️ CMS UI visible
+
+⚠️ Important Mistake (VERY IMPORTANT FOR VIVA)
+
+In your Selenium script:
+
+driver.get('http://localhost:5000');
+
+❌ Wrong port
+
+✔️ Correct:
+
+driver.get('http://localhost:9081');
+
+👉 Otherwise test will fail
+
+✅ Step 8: Setup Selenium
+npm init -y
+npm install selenium-webdriver
+✅ Step 9: Define Test Cases
+
+👉 Explain clearly:
+
+TC1 → Page loads
+TC2 → Valid input added
+TC3 → Empty input not added
+TC4 → Multiple entries displayed
+✅ Step 10: Selenium Script Working
+
+👉 Key actions:
+
+Open browser
+Load application
+Find input field
+Enter data
+Click button
+Verify result
+✅ Step 11–12: Run Test
+node test_cms.js
+
+👉 Execution:
+
+Browser opens automatically
+Input added
+Output checked
+
+✔️ Output:
+
+TC2 Passed
+TC3 Passed
+🔹 5. How It Works (Concept)
+Selenium Script → ChromeDriver → Browser → Docker App → Response → Validation
+🔹 6. Key Concepts for Viva
+Containerized Application → App runs inside Docker
+Port Mapping → Connect container to system
+Selenium WebDriver → Automates browser
+Test Case → Scenario to validate functionality
+Automation Testing → No manual interaction needed
+🔹 7. Expected Observations Explanation
+Docker container runs application
+Selenium accesses application via browser
+Inputs entered programmatically
+Output verified automatically
+Test cases executed successfully

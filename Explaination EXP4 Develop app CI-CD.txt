@@ -1,0 +1,144 @@
+1. What this experiment shows
+
+This experiment demonstrates how to:
+
+Manage code using Git
+Store it on GitHub
+Automate build, test, and deployment using Jenkins
+
+👉 Core idea:
+
+“Whenever code changes, Jenkins automatically runs a pipeline with multiple stages.”
+
+🔹 2. Difference from Previous Experiment (IMPORTANT)
+Earlier → Freestyle Job (basic CI)
+Now → Pipeline Job (CI + CD)
+
+👉 Key upgrade:
+
+We use a Jenkinsfile to define the entire pipeline.
+
+🔹 3. Overall Flow (Say This Clearly)
+Developer → Git → GitHub → Jenkins Pipeline → Build → Test → Deploy
+🔹 4. Step-by-Step Explanation
+✅ Step 1–7: Project + GitHub Setup
+Created project (app.txt)
+Initialized Git and committed code
+Created GitHub repository
+Pushed code using Personal Access Token
+
+👉 Same as previous experiment (Git integration)
+
+✅ Step 8–12: Install Jenkins using Docker
+docker pull jenkins/jenkins:lts
+docker run -d -p 8087:8080 -p 50000:50000 --name jenkins-cicd jenkins/jenkins:lts
+
+👉 Explain:
+
+Jenkins runs inside Docker container
+Access via:
+http://localhost:8087
+✅ Step 13: Create Jenkinsfile (MOST IMPORTANT)
+
+👉 This is the heart of CI/CD
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps {
+                echo 'Cloning repository...'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building project...'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing project...'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying project...'
+            }
+        }
+    }
+}
+
+👉 Explain clearly:
+
+pipeline → defines workflow
+agent any → run on any available system
+stages → sequence of steps
+Each stage represents a phase of software lifecycle
+✅ Step 14: Push Jenkinsfile
+Added Jenkinsfile to repo
+Pushed to GitHub
+
+👉 Jenkins will read this file automatically
+
+✅ Step 15–17: Create Pipeline Job
+Created Pipeline project in Jenkins
+Selected:
+Pipeline script from SCM
+Connected GitHub repo
+✅ Step 18: Run Pipeline Manually
+Clicked Build Now
+✅ Step 19: Observe Output
+
+👉 Console shows:
+
+Cloning repository...
+Building project...
+Testing project...
+Deploying project...
+
+👉 Important point:
+
+All stages execute sequentially
+✅ Step 20: Setup Webhook (Automation)
+Added webhook in GitHub:
+http://localhost:8087/github-webhook/
+
+👉 Trigger:
+
+On every push event
+✅ Step 21: Test CI/CD
+git add .
+git commit -m "Trigger CI/CD"
+git push
+
+👉 What happens:
+
+GitHub detects push
+Sends webhook
+Jenkins starts pipeline automatically
+✅ Step 22: Verify
+Checked Jenkins → Build History
+New pipeline triggered automatically
+🔹 5. Key Concepts to Say in Viva
+CI (Continuous Integration)
+→ Automatic build & test on every push
+CD (Continuous Deployment)
+→ Automatic deployment after build
+Pipeline
+→ Series of stages defined in Jenkinsfile
+Jenkinsfile
+→ Code that defines CI/CD workflow
+Stages
+→ Build, Test, Deploy phases
+Webhook
+→ GitHub triggers Jenkins
+🔹 6. Expected Output Explanation
+Jenkins pipeline created successfully
+All stages executed (Build, Test, Deploy)
+GitHub integrated with Jenkins
+Webhook triggered automatic pipeline execution
+CI/CD working end-to-end
